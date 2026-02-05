@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul - Digital Reality</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div class="grain"></div>
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <div class="deco-line vert"></div>
+  <div class="deco-line horiz"></div>
+
+  <canvas id="bg"></canvas>
+
+  <div id="loader">
+    <div class="loader-text">INITIALIZING</div>
+    <div class="progress-container">
+      <div class="progress-bar"></div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="logo">ABDUL</div>
+    <div class="links">
+      <a href="#home">Index</a>
+      <a href="#projects">Projects</a>
+      <a href="#vision">Vision</a>
+      <a href="#contact">Connect</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home">
+      <div class="content-box">
+        <p>PORTFOLIO 2025</p>
+        <h1>Digital <br><span class="outlined">Alchemist</span></h1>
+        <p>Creating immersive web experiences that defy gravity.</p>
+        <a href="#projects" class="btn-glitch">Enter System</a>
+      </div>
+    </section>
+
+    <section id="projects" style="justify-content: flex-end;">
+      <div class="content-box">
+        <p>SELECTED WORKS</p>
+        <h2>Next Gen <span class="gradient-text">Interface</span></h2>
+        <p>
+          Merging WebGL with functional design. <br>
+          Projects that stand out in the digital noise.
+        </p>
+        <a href="#" class="btn-glitch">View Case Study</a>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="content-box">
+        <p>THE VISION</p>
+        <h2>Beyond the <span class="gradient-text">Screen</span></h2>
+        <p>
+          Interactive storytelling is the future.
+          Let's build something that people remember.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="content-box" style="text-align: center;">
+        <h2>Start Now</h2>
+        <a href="mailto:hello@abdul.com" class="btn-glitch">hello@abdul.com</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/main.js"></script>
+
+  <script>
+    const dot = document.querySelector('.cursor-dot');
+    const outline = document.querySelector('.cursor-outline');
+
+    window.addEventListener('mousemove', (e) => {
+      const posX = e.clientX;
+      const posY = e.clientY;
+
+      dot.style.left = `${posX}px`;
+      dot.style.top = `${posY}px`;
+
+      outline.animate({
+        left: `${posX}px`,
+        top: `${posY}px`
+      }, { duration: 500, fill: "forwards" });
+    });
+  </script>
+</body>
+
+</html>
